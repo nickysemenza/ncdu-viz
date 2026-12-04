@@ -47,6 +47,8 @@ export function Viewer({ scan, slug, expiresAt, onDelete }: Props) {
 
   // Reset focus + hover when a new scan is loaded.
   useEffect(() => {
+    // Reset navigation when the external scan changes.
+    // oxlint-disable-next-line react/set-state-in-effect
     setFocusPath([table.rootIndex]);
     setHover(null);
   }, [table]);
@@ -56,6 +58,8 @@ export function Viewer({ scan, slug, expiresAt, onDelete }: Props) {
   useEffect(() => {
     if (!slug) return undefined;
     let alive = true;
+    // Clear the previous request while the new scan's summary loads.
+    // oxlint-disable-next-line react/set-state-in-effect
     setSummary({ text: null, loading: true });
     void requestSummary(buildDigest(slug, scan))
       .then((text) => alive && setSummary({ text, loading: false }))
@@ -72,6 +76,8 @@ export function Viewer({ scan, slug, expiresAt, onDelete }: Props) {
   // A linear scan over the focus's contiguous index range, not a tree walk.
   const { maxDepth, suggested } = useMemo(() => depthStats(table, focus), [table, focus]);
   useEffect(() => {
+    // Reset the user's depth override when the suggested default changes.
+    // oxlint-disable-next-line react/set-state-in-effect
     setDepth(suggested);
   }, [suggested]);
   const clampedDepth = Math.min(depth, maxDepth);
