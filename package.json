@@ -5,14 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "cf workers types && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "pnpm build && wrangler deploy",
-    "cf-typegen": "wrangler types",
-    "lint": "oxlint --type-aware",
+    "deploy": "cf deploy",
+    "cf-typegen": "cf workers types",
+    "lint": "cf workers types && oxlint --type-aware",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "typecheck": "cf workers types && tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -33,14 +33,14 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
+    "cf": "^1.1.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.70.0",
     "oxlint-tsgolint": "^7.0.0",
     "tailwindcss": "^4.3.1",
     "typescript": "^7.0.0",
     "vite": "^8.0.16",
-    "vitest": "^5.0.0",
-    "wrangler": "^4.101.0"
+    "vitest": "^5.0.0"
   },
   "packageManager": "pnpm@12.29.0"
 }
