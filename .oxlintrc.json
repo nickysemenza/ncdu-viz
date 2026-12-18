@@ -13,5 +13,5 @@
     // Side-effect imports (CSS, web-worker registration) are intentional here.
     "import/no-unassigned-import": "off"
   },
-  "ignorePatterns": ["dist", "node_modules", "worker-configuration.d.ts"]
+  "ignorePatterns": ["dist", "node_modules", ".cloudflare"]
 }
